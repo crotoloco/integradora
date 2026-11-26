@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ramos, flores, plantas y detalles especiales. Compra o reserva en Del Flores.">
+    <meta name="theme-color" content="#f8f7f3">
+    <title>Del Flores | Flores para cada momento</title>
+    <link rel="stylesheet" href="style.css?v=del-flores-1">
+</head>
+<body>
+    <!-- cabecera con el nombre del sitio y los accesos principales -->
+    <header class="site-header">
+        <a class="brand" href="#inicio" aria-label="Del Flores, inicio">
+            <span class="brand-mark" aria-hidden="true">d<span>f</span></span>
+            <span class="brand-name">del flores<small>FLORES PARA CADA MOMENTO</small></span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navegación principal">
+            <a href="#catalogo">Catálogo</a>
+            <a href="#personalizados">Personalizados</a>
+            <a href="#como-funciona">Cómo funciona</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="link-button" id="ver-pedidos" type="button">Mis pedidos</button>
+            <button class="cart-button" id="abrir-carrito" type="button" aria-label="Abrir carrito">
+                <span aria-hidden="true">Bolsa</span>
+                <span class="cart-count" id="contador-carrito">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- contenido principal de la tienda -->
+    <main id="inicio">
+        <!-- presentación inicial con acceso directo al catálogo -->
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow"><span></span> UN DETALLE QUE DICE MUCHO</p>
+                <h1>Flores para<br><em>sentir bonito.</em></h1>
+                <p class="hero-description">Ramos frescos, plantas y pequeños detalles para acompañar cada momento especial.</p>
+                <a class="button button-dark" href="#catalogo">Explorar flores <span aria-hidden="true">↘</span></a>
+                <div class="hero-note"><span aria-hidden="true">✳</span> Hecho a mano, con mucho amor</div>
+            </div>
+            <div class="hero-art" aria-label="Ilustración decorativa de flores" role="img">
+                <div class="art-sun"></div>
+                <div class="art-flower flower-one">✿</div>
+                <div class="art-flower flower-two">✿</div>
+                <div class="art-flower flower-three">✿</div>
+                <div class="art-stem stem-one"></div>
+                <div class="art-stem stem-two"></div>
+                <div class="art-stem stem-three"></div>
+                <div class="art-leaf leaf-one"></div>
+                <div class="art-leaf leaf-two"></div>
+                <div class="art-vase"></div>
+                <span class="art-caption">un poquito de alegría<br>en forma de flores</span>
+            </div>
+        </section>
+
+        <!-- resumen de las características del servicio -->
+        <section class="benefits" aria-label="Beneficios">
+            <div><span aria-hidden="true">✿</span><strong>Flores frescas</strong><small>Elegidas cada día</small></div>
+            <div><span aria-hidden="true">♡</span><strong>Armado artesanal</strong><small>Cada ramo es único</small></div>
+            <div><span aria-hidden="true">⌂</span><strong>Retiro o envío</strong><small>Vos elegís cómo recibirlo</small></div>
+        </section>
+
+        <!-- catálogo: javascript inserta aquí los productos, la búsqueda y los filtros -->
+        <section class="catalog-section" id="catalogo">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">NUESTRA SELECCIÓN</p>
+                    <h2>Un detalle para <em>cada ocasión</em></h2>
+                </div>
+                <label class="search-box">
+                    <span aria-hidden="true">⌕</span>
+                    <span class="visually-hidden">Buscar productos</span>
+                    <input id="buscar-productos" type="search" placeholder="Buscar flores...">
+                </label>
+            </div>
+
+            <div class="category-tabs" role="group" aria-label="Filtrar por categoría">
+                <button class="category-tab active" type="button" data-categoria="Todos">Todo</button>
+                <button class="category-tab" type="button" data-categoria="Ramos">Ramos</button>
+                <button class="category-tab" type="button" data-categoria="Flores">Flores sueltas</button>
+                <button class="category-tab" type="button" data-categoria="Plantas">Plantas</button>
+                <button class="category-tab" type="button" data-categoria="Complementos">Complementos</button>
+            </div>
+
+            <div class="product-grid" id="productos" aria-live="polite"></div>
+        </section>
+
+        <!-- acceso al formulario para crear un ramo a gusto del usuario -->
+        <section class="custom-banner" id="personalizados">
+            <div class="custom-flower" aria-hidden="true">✿</div>
+            <div>
+                <p class="eyebrow">HECHO A TU MANERA</p>
+                <h2>¿Tenés algo especial<br>en mente?</h2>
+                <p>Elegí tus flores, el color y el tamaño. Nosotros lo armamos para vos.</p>
+            </div>
+            <button class="button button-light" id="armar-ramo" type="button">Armar mi ramo <span aria-hidden="true">↗</span></button>
+        </section>
+
+        <!-- explicación visual de los pasos para realizar un pedido -->
+        <section class="how-section" id="como-funciona">
+            <p class="eyebrow">SIMPLE Y ESPECIAL</p>
+            <h2>¿Cómo funciona?</h2>
+            <div class="steps">
+                <article><span>01</span><h3>Elegí tus flores</h3><p>Explorá el catálogo o diseñá un ramo a tu gusto.</p></article>
+                <article><span>02</span><h3>Comprá o reservá</h3><p>Agregá una fecha y elegí retiro o envío a domicilio.</p></article>
+                <article><span>03</span><h3>¡Listo para regalar!</h3><p>Confirmá tu pedido y coordinamos todos los detalles.</p></article>
+            </div>
+        </section>
+
+        <!-- javascript muestra aquí el historial recuperado del navegador -->
+        <section class="orders-section" id="mis-pedidos" hidden>
+            <div class="section-heading">
+                <div><p class="eyebrow">TU HISTORIAL</p><h2>Mis pedidos</h2></div>
+                <button class="link-button" id="cerrar-pedidos" type="button">Cerrar</button>
+            </div>
+            <div id="lista-pedidos" class="orders-list"></div>
+        </section>
+    </main>
+
+    <!-- pie de página con la marca y el aviso de proyecto escolar -->
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">d<span>f</span></span><span class="brand-name">del flores<small>FLORES PARA CADA MOMENTO</small></span></a>
+        <p>Un poquito de alegría, en forma de flores. <span aria-hidden="true">♡</span></p>
+        <small>© 2026 Del Flores · Pedidos de muestra para proyecto escolar</small>
+    </footer>
+
+    <!-- fondo que permite cerrar el panel del carrito al hacer clic -->
+    <div class="drawer-backdrop" id="fondo-carrito" hidden></div>
+    <!-- panel lateral que muestra artículos, cantidades y total -->
+    <aside class="cart-drawer" id="panel-carrito" aria-label="Carrito de compras" aria-hidden="true">
+        <div class="drawer-header">
+            <div><p class="eyebrow">TU SELECCIÓN</p><h2>Tu bolsa <span id="titulo-cantidad"></span></h2></div>
+            <button class="icon-button" id="cerrar-carrito" type="button" aria-label="Cerrar carrito">×</button>
+        </div>
+        <div class="cart-items" id="items-carrito"></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>Total</span><strong id="total-carrito">$0</strong></div>
+            <button class="button button-dark button-full" id="iniciar-compra" type="button">Continuar <span aria-hidden="true">→</span></button>
+            <p>El pago se coordina al confirmar. No se realizan cobros en esta demostración.</p>
+        </div>
+    </aside>
+
+    <!-- ventana con las opciones y el formulario del ramo personalizado -->
+    <dialog class="modal" id="modal-personalizar">
+        <form id="form-personalizado">
+            <div class="modal-heading">
+                <div><p class="eyebrow">UN RAMO ÚNICO</p><h2>Armá tu ramo</h2></div>
+                <button class="icon-button" type="button" data-cerrar="modal-personalizar" aria-label="Cerrar">×</button>
+            </div>
+            <p class="modal-intro">Elegí los detalles y agregá una dedicatoria si querés.</p>
+            <label class="form-field">Flores
+                <select id="personalizado-flores">
+                    <option value="Rosas">Rosas</option>
+                    <option value="Tulipanes">Tulipanes</option>
+                    <option value="Gerberas">Gerberas</option>
+                    <option value="Mix de estación">Mix de estación</option>
+                </select>
+            </label>
+            <div class="form-row">
+                <label class="form-field">Color
+                    <select id="personalizado-color">
+                        <option>Rosa</option><option>Blanco</option><option>Rojo</option><option>Amarillo</option><option>Mixto</option>
+                    </select>
+                </label>
+                <label class="form-field">Tamaño
+                    <select id="personalizado-tamano">
+                        <option value="Chico">Chico · $18.000</option>
+                        <option value="Mediano" selected>Mediano · $28.000</option>
+                        <option value="Grande">Grande · $40.000</option>
+                    </select>
+                </label>
+            </div>
+            <label class="form-field">Mensaje para la tarjeta <span class="optional">(opcional)</span>
+                <textarea id="personalizado-mensaje" maxlength="120" rows="3" placeholder="Escribí tu dedicatoria..."></textarea>
+            </label>
+            <button class="button button-dark button-full" type="submit">Agregar ramo a mi bolsa <span aria-hidden="true">→</span></button>
+        </form>
+    </dialog>
+
+    <!-- formulario para coordinar una compra o una reserva simulada -->
+    <dialog class="modal checkout-modal" id="modal-checkout">
+        <form id="form-checkout">
+            <div class="modal-heading">
+                <div><p class="eyebrow">CASI LISTO</p><h2>Coordinar pedido</h2></div>
+                <button class="icon-button" type="button" data-cerrar="modal-checkout" aria-label="Cerrar">×</button>
+            </div>
+            <div class="order-choice" role="group" aria-label="Tipo de pedido">
+                <label><input type="radio" name="tipo-pedido" value="Compra" checked><span>Comprar</span></label>
+                <label><input type="radio" name="tipo-pedido" value="Reserva"><span>Reservar</span></label>
+            </div>
+            <div class="form-row">
+                <label class="form-field">Nombre y apellido
+                    <input id="cliente-nombre" type="text" maxlength="70" autocomplete="name" required>
+                </label>
+                <label class="form-field">Teléfono
+                    <input id="cliente-telefono" type="tel" maxlength="25" autocomplete="tel" required>
+                </label>
+            </div>
+            <div class="form-row">
+                <label class="form-field">¿Cómo lo recibís?
+                    <select id="metodo-entrega">
+                        <option value="Retiro en el local">Retiro en el local</option>
+                        <option value="Envío a domicilio">Envío a domicilio</option>
+                    </select>
+                </label>
+                <label class="form-field">Fecha
+                    <input id="fecha-pedido" type="date" required>
+                </label>
+            </div>
+            <label class="form-field" id="campo-direccion" hidden>Dirección de entrega
+                <input id="direccion-pedido" type="text" maxlength="120" autocomplete="street-address">
+            </label>
+            <p class="checkout-note">Confirmación simulada para el trabajo escolar. El pago se coordina por fuera de esta página.</p>
+            <button class="button button-dark button-full" type="submit">Confirmar pedido <span aria-hidden="true">→</span></button>
+        </form>
+    </dialog>
+
+    <!-- mensaje que confirma que el pedido de muestra quedó guardado -->
+    <dialog class="modal confirmation-modal" id="modal-confirmacion">
+        <div class="confirmation-icon" aria-hidden="true">✓</div>
+        <p class="eyebrow">¡QUÉ ALEGRÍA!</p>
+        <h2>Tu pedido está anotado</h2>
+        <p id="texto-confirmacion"></p>
+        <button class="button button-dark button-full" id="cerrar-confirmacion" type="button">Seguir mirando</button>
+    </dialog>
+
+    <!-- aviso breve que javascript usa para informar acciones y validaciones -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <!-- carga la lógica de la aplicación después de crear los elementos html -->
+    <script src="script.js?v=del-flores-1"></script>
+</body>
+</html>
